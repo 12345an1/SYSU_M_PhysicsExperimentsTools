@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include "usualtool.h"
 
+#define PI 3.1415926
+
 int IOCtrnt(ExpSPtr sptr){
     //TODO: 输出量可能是中间变量，要修改一下
     // 初始化
@@ -91,6 +93,34 @@ int IOCtrnt(ExpSPtr sptr){
         fprintf(stdout,"输出量不确定度:%lf(%d%%)\n",y_unc,yunpk==2?95:99);
     }
     
-
     _freearrp2(i_arrs);
+}
+
+int Task2(void){
+    double len = 0, T = 0, t = 0;
+    double detal = 0, detat1 = 0, detat2 = 0;
+    double ul = 0, ut = 0;
+    double nf = 0;
+    fprintf(stdout,"输入摆长真值(mm)：$ ");
+    fscanf(stdin,"%lf",&len);
+    T = 2*PI*sqrt((len/1000)/9.80);
+    fprintf(stdout,"输入摆长分度值：$ ");
+    fscanf(stdin,"%lf",&detal);
+    fprintf(stdout,"输入停表分度值：$ ");
+    fscanf(stdin,"%lf",&detat1);
+    t = 2*len*detat1/detal;
+    nf = t/T;
+    fprintf(stdout,"至少%d次（原%lf）\n",(int)(nf+1),nf);
+    fprintf(stdout,"输入反应时间：$ ");
+    fscanf(stdin,"%lf",&detat2);
+    t = 2*len*sqrt(detat1*detat1+detat2*detat2)/detal;
+    nf = t/T;
+    fprintf(stdout,"至少%d次（原%lf）\n",(int)(nf+1),nf);
+    double ugb = 0;
+    ul = detal/sqrt(3); ut = sqrt(detat1*detat1+detat2*detat2)/sqrt(3);
+    fprintf(stdout,"输入g的B类不确定度最大值：$ ");
+    fscanf(stdin,"%lf",&ugb);
+    t = sqrt((4*ut*ut)/(ugb*ugb-ul*ul/(len*len)));
+    nf = t/T;
+    fprintf(stdout,"至少%d次（原%lf）\n",(int)(nf+1),nf);
 }

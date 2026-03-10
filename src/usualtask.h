@@ -5,4 +5,8 @@
 
 int IOCtrnt(ExpSPtr sptr);
 
+int Task2(void);
+    /*针对绪论作业问题3
+    缺乏普遍性*/
+
 #endif

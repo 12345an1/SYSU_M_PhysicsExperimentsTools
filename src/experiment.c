@@ -21,6 +21,7 @@ double expr0_1_eucp(double* iuncarr, double* avg_arr){
     e01eu_tmp2 = iuncarr[1] / avg_arr[1];
     return sqrt(e01eu_tmp1*e01eu_tmp1 + e01eu_tmp2*e01eu_tmp2);
 }
+
 ExpSPtr expr0_1(void){
     ExpSPtr expsp = malloc(sizeof(ExpS));
     memset(expsp,0,sizeof(ExpS));
