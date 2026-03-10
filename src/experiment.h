@@ -1,6 +1,11 @@
 #ifndef EXPERIMENT_H
 #define EXPERIMENT_H
 
-double expr0(double *arr,int len);
+#include "exptype.h"
+void freeexp(ExpSPtr);
+
+ExpSPtr expr0_1(void);
+
+ExpSPtr expr0_3(void);
 
 #endif

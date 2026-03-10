@@ -9,7 +9,7 @@ $(TARGET):$(OBJS)
 	gcc $(CFLAGS) $^ -o $@
 
 obj/%.o:src/%.c
-	mkdir -p obj
+	@mkdir -p obj
 	gcc $(CFLAGS) -c $< -o $@
 
 clean:
